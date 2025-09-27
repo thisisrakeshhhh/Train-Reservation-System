@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Reservation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container my-4">
+    <h2 class="text-center text-primary">Train Reservation System</h2>
+
+    <div class="text-center my-3">
+      <button class="btn btn-primary m-1" onclick="showP()">Passengers</button>
+      <button class="btn btn-success m-1" onclick="showR()">Reservation</button>
+      <button class="btn btn-secondary m-1" onclick="showA()">Array </button>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header">Passenger</div>
+      <ul id="p" class="list-group list-group-flush"></ul>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-success text-white">Reservation</div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item" id="r1"></li>
+        <li class="list-group-item" id="r2"></li>
+        <li class="list-group-item" id="r3"></li>
+        <li class="list-group-item" id="r4"></li>
+        <li class="list-group-item" id="r5"></li>
+      </ul>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-secondary text-white">Array Operations</div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item" id="a1"></li>
+        <li class="list-group-item" id="a2"></li>
+        <li class="list-group-item" id="a3"></li>
+        <li class="list-group-item" id="a4"></li>
+        <li class="list-group-item" id="a5"></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    let n = ["Rakesh","John","Smith","Priya","Aditya","Neha","Vikram","Anjali","Robin","Kavita"];
+    let age = [21,22,23,25,80,19,45,33,73,40];
+    let s = ["f1","f2","f3","f4","f5","f6","f7","f8","f9","f10"];
+    let g = ["M","F","M","F","M","F","M","F","M","F"];
+
+    function showP(){
+      let out = "";
+      n.forEach((x,i)=>{
+        out += `<li class="list-group-item">Name: <b>${x}</b>, Age: ${age[i]}, Seat: ${s[i]}, Gender: ${g[i]}</li>`;
+      });
+      document.getElementById("p").innerHTML = out;
+    }
+
+    function showR(){
+      document.getElementById("r1").innerHTML = "Seniors: <b>"+age.filter(x=>x>=60).length+"</b>";
+      document.getElementById("r2").innerHTML = "Total Age: <b>"+age.reduce((a,b)=>a+b,0)+"</b>";
+      document.getElementById("r3").innerHTML = "Total Age (rev): <b>"+age.reduceRight((a,b)=>a+b,0)+"</b>";
+      document.getElementById("r4").innerHTML = "All Adults: <b>"+age.every(x=>x>=18)+"</b>";
+      document.getElementById("r5").innerHTML = "Any Minor: <b>"+age.some(x=>x<18)+"</b>";
+    }
+
+    function showA(){
+      document.getElementById("a1").innerHTML = "Upper: <b>"+n.map(x=>x.toUpperCase()).join(", ")+"</b>";
+      document.getElementById("a2").innerHTML = "Seats: <b>"+s.join(", ")+"</b>";
+      let extra = ["Rohan","Mehek","Amit"];
+      document.getElementById("a3").innerHTML = "New List: <b>"+[...n,...extra].join(", ")+"</b>";
+      let [f,...rest] = n;
+      document.getElementById("a4").innerHTML = "First: <b>"+f+"</b>";
+      document.getElementById("a5").innerHTML = "Others: <b>"+rest.join(", ")+"</b>";
+    }
+  </script>
+</body>
+</html>
+
+
+<!-- 
+function displayresult(some){
+    console.log(some);
+}
+function calculator(num1, num2, callback){
+    let sum = num1+num2;
+}
+
+calculator(5, 5, displayresult); -->
